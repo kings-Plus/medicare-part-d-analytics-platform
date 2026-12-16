@@ -12,6 +12,13 @@ Public CMS Medicare Part D provider-and-drug data, modeled for executive KPI rep
 ## Architecture
 CMS public CSV → Python/pandas chunked ingestion → Snowflake RAW → dbt staging → intermediate → marts (star schema) → Tableau Public dashboards.
 
+## Status (2023 data year, loaded and verified)
+- **26,794,878** prescriber × drug rows in `PART_D_ANALYTICS.RAW.PART_D_PRESCRIBERS`
+- **1,393,568,104** total claims · **$212.69B** gross drug cost
+- **1,104,162** prescribers · **3,027** brand names
+- 14,757,509 suppressed beneficiary counts handled as null (CMS `*` suppression), zero rows rejected
+- Snowflake counts reconciled exactly to the ingestion output; dbt models and tests are next, then Tableau Public
+
 ## Stack
 Python · pandas · Snowflake SQL · dbt (tests, docs, lineage) · Tableau Public · Git
 
