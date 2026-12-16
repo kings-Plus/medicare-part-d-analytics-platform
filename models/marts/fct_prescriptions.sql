@@ -1,8 +1,7 @@
 {{ config(materialized='table') }}
 
 select
-    {{ dbt_utils.generate_surrogate_key(['prescriber_npi','brand_name','generic_name','data_year']) }} as prescription_key,
-    prescriber_npi,
+md5(concat_ws('|', prescriber_npi, prescriber_specialty, prescriber_state, brand_name, generic_name, data_year::varchar)) as prescription_key,
     prescriber_specialty,
     prescriber_state,
     brand_name,
