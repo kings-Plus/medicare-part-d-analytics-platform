@@ -15,7 +15,8 @@ models:
       - name: brand_generic_flag
         tests:
           - accepted_values:
-              values: ['Brand', 'Generic']
+              arguments:
+                values: ['Brand', 'Generic']
 
   - name: fct_prescriptions
     columns:
