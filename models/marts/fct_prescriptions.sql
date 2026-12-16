@@ -1,7 +1,8 @@
 {{ config(materialized='table') }}
 
 select
-md5(concat_ws('|', prescriber_npi, prescriber_specialty, prescriber_state, brand_name, generic_name, data_year::varchar)) as prescription_key,
+md5(concat_ws('|', coalesce(prescriber_npi, ''), coalesce(prescriber_specialty, ''), coalesce(prescriber_state, ''), coalesce(brand_name, ''), coalesce(generic_name, ''), coalesce(data_year::varchar, ''))) as prescription_key,
+   prescriber_npi,
     prescriber_specialty,
     prescriber_state,
     brand_name,
